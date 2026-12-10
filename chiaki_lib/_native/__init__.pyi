@@ -283,7 +283,7 @@ class Settings:
     def set_keyboard_enabled(self, keyboard_enabled: bool) -> None:
         """ Type into the console's on-screen keyboard with ChiakiPySession.keyboard_set_text(). While enabled,
          the console greys its keyboard out and it can't be used with the controller. Defaults to False;
-         applies to sessions created afterwards.
+         applies to sessions created afterwards (ChiakiPySession.keyboard_set_enabled() switches a running one).
         """
         pass
 
@@ -1079,8 +1079,13 @@ class ChiakiPySession:
         pass
 
 
+    def keyboard_set_enabled(self, enabled: bool) -> None:
+        """ Switch Settings.set_keyboard_enabled() during the session, also while the keyboard is open. Text that
+         was set stays there.
+        """
+        pass
     def keyboard_set_text(self, text: str) -> None:
-        """ Set the text of the console's open on-screen keyboard, replacing what is there. Needs Settings.set_keyboard_enabled(True)."""
+        """ Set the text of the console's open on-screen keyboard, replacing what is there. Needs the keyboard enabled, see keyboard_set_enabled()."""
         pass
     def keyboard_accept(self) -> None:
         """ Confirm the text and close the console's on-screen keyboard."""

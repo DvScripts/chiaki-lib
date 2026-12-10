@@ -349,7 +349,10 @@ class ChiakiPySession
         void setOrientationW(float w) { controller_state.orient_w = w; SendFeedbackState(); } // Set the orientation quaternion's w component [-1, 1] (at rest: x=y=z=0, w=1).
         void setOrientation(float x, float y, float z, float w) { controller_state.orient_x = x; controller_state.orient_y = y; controller_state.orient_z = z; controller_state.orient_w = w; SendFeedbackState(); } // Set the orientation as a unit quaternion (x, y, z, w) (at rest: 0, 0, 0, 1).
 
-        // Set the text of the console's open on-screen keyboard, replacing what is there. Needs Settings.set_keyboard_enabled(True).
+        // Switch Settings.set_keyboard_enabled() during the session, also while the keyboard is open. Text that
+        // was set stays there.
+        void keyboardSetEnabled(bool enabled);
+        // Set the text of the console's open on-screen keyboard, replacing what is there. Needs the keyboard enabled, see keyboard_set_enabled().
         void keyboardSetText(const std::string &text) { GilReleaseIfHeld release; chiaki_session_keyboard_set_text(&session, text.c_str()); }
         // Confirm the text and close the console's on-screen keyboard.
         void keyboardAccept() { GilReleaseIfHeld release; chiaki_session_keyboard_accept(&session); }

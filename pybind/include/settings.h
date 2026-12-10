@@ -170,7 +170,7 @@ class Settings
         bool GetKeyboardEnabled() const { return keyboardEnabled; }
         // Type into the console's on-screen keyboard with ChiakiPySession.keyboard_set_text(). While enabled,
         // the console greys its keyboard out and it can't be used with the controller. Defaults to False;
-        // applies to sessions created afterwards.
+        // applies to sessions created afterwards (ChiakiPySession.keyboard_set_enabled() switches a running one).
         void SetKeyboardEnabled(bool keyboardEnabled) { this->keyboardEnabled = keyboardEnabled; }
 
         float GetHapticOverride() const { return hapticOverride; }

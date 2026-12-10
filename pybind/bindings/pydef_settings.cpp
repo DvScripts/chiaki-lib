@@ -67,7 +67,7 @@ void py_init_settings(py::module_ &m)
         .def("set_keyboard_enabled",
             &Settings::SetKeyboardEnabled,
             py::arg("keyboard_enabled"),
-            " Type into the console's on-screen keyboard with ChiakiPySession.keyboard_set_text(). While enabled,\n the console greys its keyboard out and it can't be used with the controller. Defaults to False;\n applies to sessions created afterwards.")
+            " Type into the console's on-screen keyboard with ChiakiPySession.keyboard_set_text(). While enabled,\n the console greys its keyboard out and it can't be used with the controller. Defaults to False;\n applies to sessions created afterwards (ChiakiPySession.keyboard_set_enabled() switches a running one).")
         .def("get_haptic_override",
             &Settings::GetHapticOverride)
         .def("set_haptic_override",
