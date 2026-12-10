@@ -348,6 +348,8 @@ class ChiakiPySession
         void setOrientationZ(float z) { controller_state.orient_z = z; SendFeedbackState(); } // Set the orientation quaternion's z component [-1, 1] (at rest: x=y=z=0, w=1).
         void setOrientationW(float w) { controller_state.orient_w = w; SendFeedbackState(); } // Set the orientation quaternion's w component [-1, 1] (at rest: x=y=z=0, w=1).
         void setOrientation(float x, float y, float z, float w) { controller_state.orient_x = x; controller_state.orient_y = y; controller_state.orient_z = z; controller_state.orient_w = w; SendFeedbackState(); } // Set the orientation as a unit quaternion (x, y, z, w) (at rest: 0, 0, 0, 1).
+		int keyboardSetText(const std::string &text) { GilReleaseIfHeld release; return (int)chiaki_session_keyboard_set_text(&session, text.c_str()); }
+        int keyboardAccept() { GilReleaseIfHeld release; return (int)chiaki_session_keyboard_accept(&session); }
 
         ChiakiControllerState controller_state;
 
