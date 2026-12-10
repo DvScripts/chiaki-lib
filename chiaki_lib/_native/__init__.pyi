@@ -1088,6 +1088,12 @@ class ChiakiPySession:
     def keyboard_reject(self) -> None:
         """ Close the console's on-screen keyboard without confirming the text."""
         pass
+    def keyboard_set_enabled(self, enabled: bool) -> None:
+        """ Take over the console's on-screen keyboard, or give it back to the controller, during the session."""
+        pass
+    def send_ctrl_message(self, type: int, payload: bytes) -> None:
+        """ Experimental: send a raw message on the control connection."""
+        pass
 
     def send_feedback_state(self) -> None:
         """ Send the current controller state to the console. The press_*/release_*/set_* methods do this themselves."""

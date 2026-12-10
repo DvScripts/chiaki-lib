@@ -355,6 +355,26 @@ class ChiakiPySession
         void keyboardAccept() { GilReleaseIfHeld release; chiaki_session_keyboard_accept(&session); }
         // Close the console's on-screen keyboard without confirming the text.
         void keyboardReject() { GilReleaseIfHeld release; chiaki_session_keyboard_reject(&session); }
+        // Take over the console's on-screen keyboard, or give it back to the controller, during the session.
+        // Settings.set_keyboard_enabled() is what it starts with.
+        void keyboardSetEnabled(bool enabled)
+        {
+            GilReleaseIfHeld release;
+            if (enabled)
+            {
+                // what chiaki-ng sends at the start of a session with the keyboard enabled (KEYBOARD_ENABLE)
+                const uint8_t signature[0x10] = {0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x05, 0xAE};
+                chiaki_ctrl_send_message(&session.ctrl, 0xd, signature, sizeof(signature));
+            }
+            const uint8_t toggle = enabled ? 1 : 0;
+            chiaki_ctrl_send_message(&session.ctrl, 0x20, &toggle, 1); // KEYBOARD_ENABLE_TOGGLE
+        }
+        // Experimental: send a raw message on the control connection.
+        void sendCtrlMessage(uint16_t type, const std::string &payload)
+        {
+            GilReleaseIfHeld release;
+            chiaki_ctrl_send_message(&session.ctrl, type, reinterpret_cast<const uint8_t *>(payload.data()), payload.size());
+        }
 
         ChiakiControllerState controller_state;
 

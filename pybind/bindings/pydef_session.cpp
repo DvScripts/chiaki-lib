@@ -285,6 +285,14 @@ void py_init_session(py::module_ &m)
             &ChiakiPySession::keyboardAccept, "Confirm the text and close the console's on-screen keyboard.")
         .def("keyboard_reject",
             &ChiakiPySession::keyboardReject, "Close the console's on-screen keyboard without confirming the text.")
+        .def("keyboard_set_enabled",
+            &ChiakiPySession::keyboardSetEnabled,
+            py::arg("enabled"),
+            "Take over the console's on-screen keyboard, or give it back to the controller, during the session.")
+        .def("send_ctrl_message",
+            [](ChiakiPySession &self, uint16_t type, const py::bytes &payload) { const std::string data = payload; self.sendCtrlMessage(type, data); },
+            py::arg("type"), py::arg("payload"),
+            "Experimental: send a raw message on the control connection.")
         .def("send_feedback_state",
             &ChiakiPySession::SendFeedbackState, "Send the current controller state to the console. The press_*/release_*/set_* methods do this themselves.")
         ;
