@@ -277,6 +277,8 @@ void py_init_session(py::module_ &m)
             &ChiakiPySession::setOrientation,
             py::arg("x"), py::arg("y"), py::arg("z"), py::arg("w"),
             "Set the orientation as a unit quaternion (x, y, z, w) (at rest: 0, 0, 0, 1).")
+        .def("keyboard_set_text", &ChiakiPySession::keyboardSetText, py::arg("text"))
+        .def("keyboard_accept", &ChiakiPySession::keyboardAccept)
         .def("send_feedback_state",
             &ChiakiPySession::SendFeedbackState, "Send the current controller state to the console. The press_*/release_*/set_* methods do this themselves.")
         ;
