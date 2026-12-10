@@ -272,7 +272,7 @@ ChiakiPySession::ChiakiPySession(const ChiakiPySessionConnectInfo &connect_info)
     chiaki_connect_info.host = connect_info.host.c_str();
     chiaki_connect_info.video_profile = connect_info.video_profile;
     chiaki_connect_info.video_profile_auto_downgrade = true;
-    chiaki_connect_info.enable_keyboard = false;
+    chiaki_connect_info.enable_keyboard = true;
     chiaki_connect_info.enable_dualsense = connect_info.enable_dualsense;
     chiaki_connect_info.packet_loss_max = connect_info.packet_loss_max;
     chiaki_connect_info.auto_regist = connect_info.auto_regist;
